@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wings' Shake - Commande en ligne</title>
+    <link rel="shortcut icon" type="image/x-icon" href="icon.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        :root {
+
+            --primary: #e63946;
+
+            --secondary: #f1faee;
+
+            --accent: #ffb703;
+
+        }
+
+        body {
+
+            background-color: #f8f9fa;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        }
+
+        .btn-primary {
+
+            background-color: var(--primary);
+
+            color: white;
+
+            transition: all 0.3s ease;
+
+        }
+
+        .btn-primary:hover {
+
+            background-color: #c1121f;
+
+            transform: translateY(-2px);
+
+        }
+
+        .card {
+
+            background: white;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+
+            transition: transform 0.2s;
+
+        }
+
+        .card:hover {
+
+            transform: scale(1.02);
+
+        }
+
+        .badge-wings {
+
+            background: var(--accent);
+
+            color: #000;
+
+            font-weight: bold;
+
+        }
+
+        #cart-sidebar {
+
+            transition: transform 0.3s ease-in-out;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="pb-20">
+
+    <!-- Header -->
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+            <h1 class="text-2xl font-bold text-red-600 flex items-center">
+
+                <i class="fas fa-drumstick-bite mr-2"></i> WINGS' SHAKE
+
+            </h1>
+
+            <button onclick="toggleCart()" class="relative p-2 text-gray-700">
+
+                <i class="fas fa-shopping-cart text-2xl"></i>
+
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Menu Sections -->
+
+    <main class="container mx-auto px-4 mt-6 max-w-4xl">
+
+       
+
+        <!-- Navigation Catégories -->
+
+        <div class="flex overflow-x-auto pb-4 gap-4 no-scrollbar">
+
+            <a href="#wings" class="whitespace-nowrap bg-red-100 text-red-700 px-4 py-2 rounded-full font-semibold">🍗 Wings</a>
+
+            <a href="#volailles" class="whitespace-nowrap bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-semibold">🥘 Volailles</a>
+
+            <a href="#pizzas" class="whitespace-nowrap bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-semibold">🍕 Pizzas</a>
+
+        </div>
+
+        <!-- Section Wings -->
+
+        <section id="wings" class="mt-8">
+
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">Chicken Wings (Ailes de Poulet)</h2>
+
+            <p class="text-sm text-gray-600 mb-4 italic">Saveurs : Spécial Maison, Rôti, Poivre citron, BBQ, BBQ épicé, Hot, Pilipili, Wings 228, Jamaïca.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Wings 5 -->
+
+                <div class="card p-4 flex justify-between items-center">
+
+                    <div>
+
+                        <h3 class="font-bold">Wings (5 pièces)</h3>
+
+                        <p class="text-red-600 font-bold">2 000 F</p>
+
+                    </div>
+
+                    <button onclick="addToCart('Wings (5 pcs)', 2000, true)" class="btn-primary px-4 py-2 rounded-lg text-sm">Ajouter</button>
+
+                </div>
+
+                <!-- Wings 10 -->
+
+                <div class="card p-4 flex justify-between items-center">
+
+                    <div>
+
+                        <h3 class="font-bold">Wings (10 pièces)</h3>
+
+                        <p class="text-red-600 font-bold">3 500 F</p>
+
+                    </div>
+
+                    <button onclick="addToCart('Wings (10 pcs)', 3500, true)" class="btn-primary px-4 py-2 rounded-lg text-sm">Ajouter</button>
+
+                </div>
+
+                <!-- Wings 20 -->
+
+                <div class="card p-4 flex justify-between items-center">
+
+                    <div>
+
+                        <h3 class="font-bold">Wings (20 pièces)</h3>
+
+                        <p class="text-red-600 font-bold">5 000 F</p>
+
+                    </div>
+
+                    <button onclick="addToCart('Wings (20 pcs)', 5000, true)" class="btn-primary px-4 py-2 rounded-lg text-sm">Ajouter</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Section Volailles -->
+
+        <section id="volailles" class="mt-12">
+
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">Nos Volailles</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="volailles-list">
+
+                <!-- Items injectés par JS -->
+
+            </div>
+
+        </section>
+
+        <!-- Section Pizzas -->
+
+        <section id="pizzas" class="mt-12 mb-10">
+
+            <h2 class="text-xl font-bold mb-4 border-l-4 border-red-600 pl-3">Pizzas</h2>
+
+            <div class="grid grid-cols-1 gap-4" id="pizzas-list">
+
+                <!-- Items injectés par JS -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Modal Saveur Wings -->
+
+    <div id="flavor-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden flex items-center justify-center p-4">
+
+        <div class="bg-white rounded-2xl w-full max-w-md p-6">
+
+            <h3 class="text-lg font-bold mb-4">Choisissez votre saveur</h3>
+
+            <div class="grid grid-cols-2 gap-2 mb-6" id="flavor-options">
+
+                <!-- Boutons de saveur -->
+
+            </div>
+
+            <button onclick="closeFlavorModal()" class="w-full py-3 bg-gray-200 rounded-xl font-bold">Annuler</button>
+
+        </div>
+
+    </div>
+
+    <!-- Panier / Checkout Sidebar -->
+
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl z-[60] transform translate-x-full overflow-y-auto">
+
+        <div class="p-6">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <h2 class="text-2xl font-bold">Ma Commande</h2>
+
+                <button onclick="toggleCart()" class="text-gray-500 text-2xl">&times;</button>
+
+            </div>
+
+            <!-- Liste Panier -->
+
+            <div id="cart-items" class="space-y-4 mb-8">
+
+                <p class="text-center text-gray-500 py-10">Votre panier est vide</p>
+
+            </div>
+
+            <div class="border-t pt-4 mb-6">
+
+                <div class="flex justify-between text-xl font-bold">
+
+                    <span>Total:</span>
+
+                    <span id="cart-total">0 F</span>
+
+                </div>
+
+            </div>
+
+            <!-- Formulaire -->
+
+            <form id="order-form" class="space-y-4">
+
+                <div>
+
+                    <label class="block text-sm font-medium mb-1">Nom & Prénoms *</label>
+
+                    <input type="text" id="cust-name" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none">
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium mb-1">Téléphone *</label>
+
+                    <input type="tel" id="cust-phone" placeholder="Ex: 90 00 00 00" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none">
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium mb-1">Adresse ou Point Clé *</label>
+
+                    <textarea id="cust-address" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none" rows="2"></textarea>
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium mb-1">Moyen de paiement *</label>
+
+                    <select id="cust-pay" required class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-red-500 outline-none">
+
+                        <option value="Espèces">Espèces</option>
+
+                        <option value="TMoney">TMoney</option>
+
+                        <option value="Flooz">Flooz</option>
+
+                        <option value="Carte">Carte Bancaire</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg mt-4 flex items-center justify-center">
+
+                    <i class="fab fa-whatsapp mr-2 text-xl"></i> Commander sur WhatsApp
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+
+    <div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full text-sm font-bold opacity-0 transition-opacity pointer-events-none z-[200]">
+
+        Article ajouté !
+
+    </div>
+
+    <script>
+
+        const WHATSAPP_NUMBER = "22893949394"; // REMPLACER PAR VOTRE NUMERO ICI
+
+        const menuVolailles = [
+
+            { n: "Poulet entier", p: 6000 },
+
+            { n: "Emincé de blanc de poulet à la crème", p: 5000 },
+
+            { n: "Couscous royal", p: 5000 },
+
+            { n: "Blanc de Poulet Pané", p: 5000 },
+
+            { n: "Poulet Yassa", p: 4500 },
+
+            { n: "Cuisses de Poulet grillé/braisé", p: 4000 },
+
+            { n: "Cuisse Poulet Pané", p: 4000 },
+
+            { n: "Poulet bicyclette (1/2)", p: 3500 },
+
+        ];
+
+        const menuPizzas = [
+
+            { n: "Royal", i: "Tomate, jambon, poulet, saucisse, champignon, merguez, légumes, fromage", p: 6500 },
+
+            { n: "Prescatora", i: "Tomate, crevette, filet de poisson, ail, oignon, fromage", p: 6500 },
+
+            { n: "Boom", i: "Tomate, champignon, ail, oignon, jambon, poivron, merguez, olive, VH, fromage", p: 6500 },
+
+            { n: "Spéciale maison", i: "Tomate, jambon, lardon, crème fraîche, fromage", p: 6000 },
+
+            { n: "Paysanne", i: "Tomate, lardon, crème fraîche, oignon, œuf, fromage", p: 6000 },
+
+            { n: "4 Fromage", i: "Mozzarella, Feta, Chèvre, Gruyère", p: 6000 },
+
+            { n: "Italienne", i: "Tomate, champignon, oignon, olive, viande hachée, fromage, poivron", p: 5500 },
+
+            { n: "Américaine", i: "Tomate, olive, chorizo, jambon, œuf, oignon, fromage", p: 5500 },
+
+            { n: "Latino", i: "Tomate, jambon, chorizo, merguez, fromage", p: 5500 },
+
+            { n: "Pintanière", i: "Tomate, crème fraîche, lardon, champignon, olive, oignon, fromage", p: 5500 },
+
+            { n: "Pizza du Chef", i: "Tomate, viande hachée, saucisse, œufs, piment vert, fromage", p: 5500 },
+
+            { n: "Parisienne", i: "Tomate, jambon, poulet, champignon, fromage", p: 5500 },
+
+            { n: "4 Saisons", i: "Tomate, Jambon, Champignon, Artichaut, Fromage", p: 5000 },
+
+            { n: "Africaine", i: "Tomate, poulet, oignon, piment vert, poivron, courgette, carotte, fromage", p: 5000 },
+
+            { n: "Bourguignonne", i: "Tomate, bœuf épicé, oignon, crème fraîche, fromage", p: 5000 },
+
+            { n: "Campionne", i: "Tomate, viande hachée, œuf, oignon doux, fromage", p: 5000 },
+
+            { n: "Calzone ouverte", i: "Tomate, jambon, jaune d'œuf, fromage", p: 5000 },
+
+            { n: "Orientale", i: "Tomate, merguez, œuf, poivron, fromage", p: 5000 },
+
+            { n: "Pizza wings", i: "Tomate, crème fraîche, wings, fromage", p: 5000 },
+
+            { n: "Mexicaine", i: "Tomate, viande hachée, poivron, maïs doux, oignon, origan, fromage", p: 5000 },
+
+            { n: "Reine", i: "Tomate, jambon, œuf, champignon, fromage", p: 5000 },
+
+            { n: "Margherita", i: "Tomate, basilic, olive, fromage", p: 4800 },
+
+            { n: "Végétarienne", i: "Tomate, oignon, poivron, champignon, maïs doux, ananas, fromage", p: 4500 },
+
+            { n: "Neptune", i: "Tomate, thon, œuf, olive, fromage", p: 4500 },
+
+            { n: "Régina", i: "Tomate, jambon, champignon, oignon, fromage", p: 4500 },
+
+            { n: "Hawaïenne", i: "Tomate, jambon, ananas, maïs doux, fromage", p: 4500 },
+
+            { n: "Original", i: "Tomate, poivron, oignon, beurre, fromage", p: 4000 },
+
+            { n: "Pizza Doevi", i: "Duevi, olive, feuille basilic, fromage", p: 4000 },
+
+        ];
+
+        const flavors = ["Spécial Maison", "Rôti au four", "Au poivre citron", "Barbecue", "Barbecue épicé", "Hot", "Wings Pilipili", "Wings 228", "Wings jamaïca"];
+
+        let cart = [];
+
+        let pendingItem = null;
+
+        // Init Menu
+
+        function initMenu() {
+
+            const volList = document.getElementById('volailles-list');
+
+            menuVolailles.forEach(item => {
+
+                volList.innerHTML += `
+
+                    <div class="card p-4 flex justify-between items-center">
+
+                        <div><h3 class="font-bold">${item.n}</h3><p class="text-red-600 font-bold">${item.p} F</p></div>
+
+                        <button onclick="addToCart('${item.n}', ${item.p})" class="btn-primary px-4 py-2 rounded-lg text-sm">Ajouter</button>
+
+                    </div>`;
+
+            });
+
+            const pizList = document.getElementById('pizzas-list');
+
+            menuPizzas.forEach(item => {
+
+                pizList.innerHTML += `
+
+                    <div class="card p-4 flex justify-between items-center">
+
+                        <div class="pr-4">
+
+                            <h3 class="font-bold">${item.n}</h3>
+
+                            <p class="text-xs text-gray-500 mb-1">${item.i}</p>
+
+                            <p class="text-red-600 font-bold">${item.p} F</p>
+
+                        </div>
+
+                        <button onclick="addToCart('Pizza ${item.n}', ${item.p})" class="btn-primary px-4 py-2 rounded-lg text-sm flex-shrink-0">Ajouter</button>
+
+                    </div>`;
+
+            });
+
+            const flavContainer = document.getElementById('flavor-options');
+
+            flavors.forEach(f => {
+
+                flavContainer.innerHTML += `
+
+                    <button onclick="selectFlavor('${f}')" class="p-2 text-xs border rounded-lg hover:bg-red-50 hover:border-red-500 transition-colors">${f}</button>
+
+                `;
+
+            });
+
+        }
+
+        function toggleCart() {
+
+            const sidebar = document.getElementById('cart-sidebar');
+
+            sidebar.classList.toggle('translate-x-full');
+
+        }
+
+        function showToast(msg) {
+
+            const t = document.getElementById('toast');
+
+            t.innerText = msg;
+
+            t.style.opacity = '1';
+
+            setTimeout(() => t.style.opacity = '0', 2000);
+
+        }
+
+        function addToCart(name, price, isWings = false) {
+
+            if (isWings) {
+
+                pendingItem = { name, price };
+
+                document.getElementById('flavor-modal').classList.remove('hidden');
+
+            } else {
+
+                updateCart(name, price);
+
+            }
+
+        }
+
+        function selectFlavor(flavor) {
+
+            updateCart(`${pendingItem.name} (${flavor})`, pendingItem.price);
+
+            closeFlavorModal();
+
+        }
+
+        function closeFlavorModal() {
+
+            document.getElementById('flavor-modal').classList.add('hidden');
+
+            pendingItem = null;
+
+        }
+
+        function updateCart(name, price) {
+
+            const existing = cart.find(i => i.name === name);
+
+            if (existing) {
+
+                existing.qty++;
+
+            } else {
+
+                cart.push({ name, price, qty: 1 });
+
+            }
+
+            renderCart();
+
+            showToast("Ajouté au panier !");
+
+        }
+
+        function removeFromCart(index) {
+
+            cart.splice(index, 1);
+
+            renderCart();
+
+        }
+
+        function renderCart() {
+
+            const container = document.getElementById('cart-items');
+
+            const countElem = document.getElementById('cart-count');
+
+            const totalElem = document.getElementById('cart-total');
+
+           
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `<p class="text-center text-gray-500 py-10">Votre panier est vide</p>`;
+
+                countElem.classList.add('hidden');
+
+                totalElem.innerText = "0 F";
+
+                return;
+
+            }
+
+            countElem.classList.remove('hidden');
+
+            countElem.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            let total = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+
+                total += item.price * item.qty;
+
+                return `
+
+                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl">
+
+                        <div class="flex-1">
+
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+
+                            <p class="text-xs text-gray-500">${item.qty} x ${item.price} F</p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <span class="font-bold text-sm">${item.qty * item.price} F</span>
+
+                            <button onclick="removeFromCart(${idx})" class="text-red-500"><i class="fas fa-trash"></i></button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+            totalElem.innerText = total + " F";
+
+        }
+
+        document.getElementById('order-form').onsubmit = function(e) {
+
+            e.preventDefault();
+
+            if (cart.length === 0) {
+
+                showToast("Votre panier est vide !");
+
+                return;
+
+            }
+
+            const name = document.getElementById('cust-name').value;
+
+            const phone = document.getElementById('cust-phone').value;
+
+            const address = document.getElementById('cust-address').value;
+
+            const payment = document.getElementById('cust-pay').value;
+
+            let message = `*NOUVELLE COMMANDE - WINGS' SHAKE*\n\n`;
+
+            message += `👤 *Client:* ${name}\n`;
+
+            message += `📞 *Tél:* ${phone}\n`;
+
+            message += `📍 *Livraison:* ${address}\n`;
+
+            message += `💳 *Paiement:* ${payment}\n\n`;
+
+            message += `🛒 *Articles :*\n`;
+
+            let total = 0;
+
+            cart.forEach(item => {
+
+                message += `- ${item.qty}x ${item.name} (${item.price * item.qty} F)\n`;
+
+                total += item.price * item.qty;
+
+            });
+
+            message += `\n💰 *TOTAL À PAYER : ${total} F*`;
+
+            const encodedMsg = encodeURIComponent(message);
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+           
+
+            window.location.href = waUrl;
+
+        };
+
+        window.onload = initMenu;
+
+    </script>
+
+</body>
+
+</html>
+
+ 
+
